@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Sitio Web</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>Mi Sitio</h1>
+
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div>
+                <h2>Hola, soy desarrollador</h2>
+                <p>
+                    Bienvenido a mi sitio web. Aquí puedes conocer
+                    un poco sobre mí y mis proyectos.
+                </p>
+
+                <button id="saludarBtn">Saludar</button>
+            </div>
+        </section>
+
+        <section id="sobre-mi">
+            <h2>Sobre mí</h2>
+            <p>
+                Me interesa el desarrollo web y aprender nuevas
+                tecnologías como HTML, CSS y JavaScript.
+            </p>
+        </section>
+
+        <section id="proyectos">
+            <h2>Mis proyectos</h2>
+
+            <div class="proyectos">
+                <article>
+                    <h3>Proyecto 1</h3>
+                    <p>Una página web creada con HTML y CSS.</p>
+                </article>
+
+                <article>
+                    <h3>Proyecto 2</h3>
+                    <p>Una aplicación sencilla utilizando JavaScript.</p>
+                </article>
+
+                <article>
+                    <h3>Proyecto 3</h3>
+                    <p>Un proyecto web para practicar programación.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+
+            <form id="contactForm">
+                <input type="text" id="nombre" placeholder="Tu nombre" required>
+                <input type="email" id="email" placeholder="Tu correo" required>
+                <textarea id="mensaje" placeholder="Escribe un mensaje" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+
+            <p id="resultado"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mi Sitio Web</p>
+    </footer>
+
+    <script src="JavaScript/script.js"></script>
+</body>
+</html>
