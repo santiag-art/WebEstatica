@@ -23,10 +23,10 @@ header {
 nav {
     max-width: 1000px;
     margin: auto;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 20px;
 }
 
 nav ul {
