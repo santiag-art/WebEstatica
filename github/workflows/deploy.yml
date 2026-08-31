@@ -6,7 +6,7 @@ on:
       - main
       - primer
       - segunda
-      
+
 permissions:
   contents: read
   pages: write
@@ -19,6 +19,7 @@ jobs:
   validate-html:
     name: Validar HTML
     runs-on: ubuntu-latest
+
 
     steps:
       - name: Checkout del código
