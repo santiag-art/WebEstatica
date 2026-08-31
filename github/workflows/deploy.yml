@@ -1,0 +1,77 @@
+name: WebEstatico
+
+on:
+  push:
+    branches:
+      - main
+      - primer
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+
+  # 1. Validación del HTML
+  validate-html:
+    name: Validar HTML
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Validar HTML
+        uses: Cyb3r-Jak3/html5-validator-action@v1
+        with:
+          file: index.html
+
+
+  # 2. Revisión del código
+  code-review:
+    name: Revisión de código
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Inicializar CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+
+      - name: Analizar código
+        uses: github/codeql-action/analyze@v3
+
+
+  # 3. Despliegue automático
+  deploy:
+    name: Despliegue automático
+    needs:
+      - validate-html
+      - code-review
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Crear artefacto de GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
